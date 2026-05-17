@@ -1,0 +1,739 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shankar Ramkumar | Futuristic Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#030617;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+    content:'';
+    position:fixed;
+    width:900px;
+    height:900px;
+    background:radial-gradient(circle,#6d28d9,#06b6d4,transparent);
+    filter:blur(180px);
+    opacity:0.35;
+    top:-350px;
+    left:-250px;
+    z-index:-5;
+    animation:move1 15s infinite alternate;
+}
+
+body::after{
+    content:'';
+    position:fixed;
+    width:900px;
+    height:900px;
+    background:radial-gradient(circle,#9333ea,#0ea5e9,transparent);
+    filter:blur(200px);
+    opacity:0.3;
+    bottom:-350px;
+    right:-250px;
+    z-index:-5;
+    animation:move2 18s infinite alternate;
+}
+
+@keyframes move1{
+    from{
+        transform:translate(0,0);
+    }
+    to{
+        transform:translate(100px,80px);
+    }
+}
+
+@keyframes move2{
+    from{
+        transform:translate(0,0);
+    }
+    to{
+        transform:translate(-120px,-90px);
+    }
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 7%;
+    backdrop-filter:blur(15px);
+    background:rgba(0,0,0,0.25);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    z-index:999;
+}
+
+.logo img{
+    width:90px;
+    height:auto;
+    object-fit:contain;
+
+    filter:
+    drop-shadow(0 0 10px #38bdf8)
+    drop-shadow(0 0 25px #0ea5e9)
+    drop-shadow(0 0 45px #2563eb);
+
+    transition:0.5s;
+}
+
+.logo img:hover{
+    transform:scale(1.08);
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:40px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    transition:0.4s;
+}
+
+nav ul li a:hover{
+    color:#38bdf8;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:120px 7%;
+    gap:60px;
+}
+
+.hero-left{
+    flex:1;
+    animation:fadeUp 1.4s ease;
+}
+
+.hero-left h3{
+    font-size:28px;
+    color:#cbd5e1;
+}
+
+.hero-left h1{
+    font-size:90px;
+    line-height:1;
+    margin-top:10px;
+}
+
+.hero-left h1 span{
+    background:linear-gradient(135deg,#38bdf8,#a855f7);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-left h2{
+    margin-top:25px;
+    font-size:28px;
+    color:#67e8f9;
+}
+
+.hero-left p{
+    margin-top:25px;
+    color:#d1d5db;
+    line-height:1.9;
+    max-width:650px;
+    font-size:18px;
+}
+
+.buttons{
+    margin-top:35px;
+    display:flex;
+    gap:20px;
+}
+
+.btn{
+    padding:16px 35px;
+    border:none;
+    border-radius:40px;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.5s;
+}
+
+.primary{
+    background:linear-gradient(135deg,#0ea5e9,#9333ea);
+    color:white;
+    box-shadow:0 0 25px rgba(147,51,234,0.5);
+}
+
+.primary:hover{
+    transform:translateY(-6px) scale(1.05);
+}
+
+.secondary{
+    background:transparent;
+    border:2px solid rgba(255,255,255,0.15);
+    color:white;
+}
+
+.secondary:hover{
+    background:white;
+    color:black;
+}
+
+/* ORB */
+
+.hero-right{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.orb{
+    width:430px;
+    height:430px;
+    border-radius:50%;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:rgba(255,255,255,0.03);
+
+    border:3px solid rgba(255,255,255,0.08);
+
+    box-shadow:
+    0 0 30px #38bdf8,
+    0 0 80px #9333ea;
+
+    animation:float 5s infinite ease-in-out;
+
+    overflow:hidden;
+}
+
+.orb::before{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    border:2px solid rgba(56,189,248,0.3);
+
+    animation:rotate 12s linear infinite;
+}
+
+.orb::after{
+    content:'';
+    position:absolute;
+    width:560px;
+    height:560px;
+    border-radius:50%;
+    border:2px dashed rgba(168,85,247,0.25);
+
+    animation:rotateReverse 16s linear infinite;
+}
+
+.main-logo{
+    width:260px;
+    height:auto;
+    object-fit:contain;
+
+    z-index:5;
+
+    filter:
+    drop-shadow(0 0 20px #38bdf8)
+    drop-shadow(0 0 40px #2563eb)
+    drop-shadow(0 0 70px #9333ea);
+
+    animation:floatLogo 4s ease-in-out infinite;
+}
+
+/* SECTION */
+
+.section{
+    padding:40px 7% 80px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+/* CARD */
+
+.card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:28px;
+    padding:35px;
+    backdrop-filter:blur(20px);
+    position:relative;
+    overflow:hidden;
+    transition:0.5s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:
+    0 0 20px rgba(56,189,248,0.25),
+    0 0 50px rgba(147,51,234,0.2);
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:linear-gradient(
+        45deg,
+        transparent,
+        rgba(255,255,255,0.08),
+        transparent
+    );
+
+    top:-100%;
+    left:-100%;
+    transition:0.8s;
+}
+
+.card:hover::before{
+    top:100%;
+    left:100%;
+}
+
+.card h2{
+    margin-bottom:20px;
+    font-size:28px;
+    color:white;
+}
+
+.card p{
+    color:#d1d5db;
+    line-height:1.9;
+}
+
+/* SKILLS */
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+}
+
+.skill{
+    padding:14px 24px;
+    border-radius:35px;
+
+    background:rgba(255,255,255,0.05);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    transition:0.5s;
+}
+
+.skill:hover{
+    background:linear-gradient(135deg,#0ea5e9,#9333ea);
+    transform:scale(1.08);
+}
+
+/* LANGUAGE BARS */
+
+.language{
+    margin-top:22px;
+}
+
+.language span{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:8px;
+}
+
+.bar{
+    width:100%;
+    height:10px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.08);
+    overflow:hidden;
+}
+
+.fill{
+    height:100%;
+    border-radius:20px;
+    background:linear-gradient(135deg,#38bdf8,#d946ef);
+}
+
+/* CONTACT */
+
+.contact p{
+    margin:20px 0;
+    font-size:20px;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#9ca3af;
+}
+
+/* ANIMATION */
+
+@keyframes rotate{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+@keyframes rotateReverse{
+    from{
+        transform:rotate(360deg);
+    }
+    to{
+        transform:rotate(0deg);
+    }
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-18px);
+    }
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+@keyframes floatLogo{
+
+    0%{
+        transform:translateY(0px) scale(1);
+    }
+
+    50%{
+        transform:translateY(-10px) scale(1.03);
+    }
+
+    100%{
+        transform:translateY(0px) scale(1);
+    }
+
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(60px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero-left h1{
+        font-size:62px;
+    }
+
+    .buttons{
+        justify-content:center;
+    }
+
+    .orb{
+        width:320px;
+        height:320px;
+    }
+
+    .main-logo{
+        width:180px;
+    }
+
+    .logo img{
+        width:70px;
+    }
+
+    .orb::before{
+        width:380px;
+        height:380px;
+    }
+
+    .orb::after{
+        width:430px;
+        height:430px;
+    }
+
+    nav ul{
+        gap:20px;
+        font-size:14px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+    <img src="Logo.png" alt="SR Logo">
+</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">About</a></li>
+<li><a href="#">Skills</a></li>
+<li><a href="#">Languages</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-left">
+
+<h3>Hello, I'm</h3>
+
+<h1>
+<span>Shankar</span><br>
+Ramkumar
+</h1>
+
+<h2>
+Student • Chess Player • AI Learner
+</h2>
+
+<p>
+A passionate Class 11 student exploring the world of
+Artificial Intelligence, technology and strategic thinking.
+</p>
+
+<div class="buttons">
+
+<button class="btn primary">
+Explore More →
+</button>
+
+<button class="btn secondary">
+Download CV
+</button>
+
+</div>
+
+</div>
+
+<div class="hero-right">
+
+<div class="orb">
+
+<img src="Logo.png" class="main-logo" alt="SR Logo">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CARDS -->
+
+<section class="section">
+
+<div class="grid">
+
+<div class="card">
+
+<h2>👤 About Me</h2>
+
+<p>
+I am a Class 11 student with a strong interest
+in Artificial Intelligence, problem solving and
+strategic games like chess.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>🎓 Academic Details</h2>
+
+<p>
+• Class: 11 <br><br>
+
+• Focus Areas:
+AI, Technology and Web Development
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>📍 Address</h2>
+
+<p>
+TC 42/137(2) CLRA 55A <br><br>
+
+Cheppillane <br><br>
+
+Sreevaraham <br><br>
+
+Manacaud P.O
+</p>
+
+</div>
+
+<div class="card contact">
+
+<h2>📞 Contact Info</h2>
+
+<p>📧 rkshankar07@gmail.com</p>
+
+<p>📱 6282480110</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section class="section">
+
+<div class="grid">
+
+<div class="card">
+
+<h2>🚀 Skills</h2>
+
+<div class="skills">
+
+<div class="skill">♟ Chess Player</div>
+
+<div class="skill">🤖 AI Basics Learnt</div>
+
+<div class="skill">💡 Problem Solver</div>
+
+<div class="skill">⚡ Quick Learner</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>🌍 Languages Known</h2>
+
+<div class="language">
+
+<span>
+<p>English</p>
+<p>100%</p>
+</span>
+
+<div class="bar">
+<div class="fill" style="width:100%"></div>
+</div>
+
+</div>
+
+<div class="language">
+
+<span>
+<p>Malayalam</p>
+<p>100%</p>
+</span>
+
+<div class="bar">
+<div class="fill" style="width:100%"></div>
+</div>
+
+</div>
+
+<div class="language">
+
+<span>
+<p>Tamil</p>
+<p>100%</p>
+</span>
+
+<div class="bar">
+<div class="fill" style="width:100%"></div>
+</div>
+
+</div>
+
+<div class="language">
+
+<span>
+<p>German</p>
+<p>85%</p>
+</span>
+
+<div class="bar">
+<div class="fill" style="width:85%"></div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Shankar Ramkumar. All Rights Reserved.
+
+</footer>
+
+</body>
+</html>
+```
